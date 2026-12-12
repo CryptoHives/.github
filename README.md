@@ -8,9 +8,9 @@ CryptoHives exist to close both gaps, one package at a time.
 
 The **CryptoHives Open Source Initiative** is maintained by **The Keepers of the CryptoHives** and is currently addressing three areas:
 
-- **Threading** — async synchronization primitives built for low/no allocation and high throughput, using `ValueTask`-based waiters backed by pooled resources
-- **Memory** — buffer management on top of `ArrayPool<T>` and the modern .NET memory APIs, meant to keep GC pressure out of transformation pipelines and crypto workloads
-- **Cryptography** — OS-independent implementations for a wide range of cryptographic algorithms, usable as drop-in replacement for `System.Security.Cryptography`
+- **Threading** — pooled async synchronization primitives for .NET, built on `ObjectPool<T>` and `ValueTask<T>` to keep `Task` and `TaskCompletionSource<T>` allocations off the hot path.
+- **Memory** — pooled buffer management for .NET, built to keep allocations and GC pressure out of high-throughput transformation pipelines and crypto workloads.
+- **Cryptography** — fully managed, OS-independent implementations of hash, MAC, KDF, cipher, and post-quantum KEM and signature algorithms, written from NIST, RFC and ISO specifications and validated against the official test vectors. Many are drop-in replacements for `System.Security.Cryptography`.
 
 ---
 
@@ -18,7 +18,7 @@ The **CryptoHives Open Source Initiative** is maintained by **The Keepers of the
 
 ### [CryptoHives .NET Foundation](https://github.com/CryptoHives/Foundation)
 
-The first core building block of the initiative: pooled async primitives, ArrayPool-based buffers, and a fully managed cryptography library.
+The first core building block of the initiative: pooled async primitives, ArrayPool-based buffers, and a fully managed cryptography library, including post-quantum ML-KEM, ML-DSA and SLH-DSA.
 
 #### 📦 NuGet Packages
 
@@ -125,8 +125,6 @@ Source files carry the following SPDX header by default:
 ```
 
 A few inherited components — the test-only reference implementations under `tests/Threading/Async/RefImpl/` — keep their original MIT headers for provenance.
-
----
 
 ---
 
